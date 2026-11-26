@@ -9,6 +9,7 @@ app.use(express.json());
 
 app.get("/", (req, res) => res.send("FoodDash API is running"));
 app.use("/api/auth", require("./routes/auth"));
+app.use("/api/menu", require("./routes/menu"));
 
 mongoose
   .connect(process.env.MONGO_URI)
