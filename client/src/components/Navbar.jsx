@@ -48,6 +48,11 @@ export default function Navbar() {
           <Link to="/">Home</Link>
           <Link to="/menu">Menu</Link>
           <Link to="/orders">My orders</Link>
+          {user && user.role === "admin" && (
+            <Link to="/admin" style={{ color: "var(--accent)", fontWeight: 700 }}>
+              Admin
+            </Link>
+          )}
         </nav>
 
         {user ? (

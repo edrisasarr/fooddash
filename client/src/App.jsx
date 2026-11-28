@@ -5,15 +5,11 @@ import Home from "./pages/Home";
 import Menu from "./pages/Menu";
 import Cart from "./pages/Cart";
 import Login from "./pages/Login";
-
-function Soon({ title }) {
-  return (
-    <div className="container" style={{ padding: "64px 24px", minHeight: 320 }}>
-      <h1 style={{ fontSize: 36 }}>{title}</h1>
-      <p style={{ color: "var(--muted)" }}>This page is coming soon.</p>
-    </div>
-  );
-}
+import Checkout from "./pages/Checkout";
+import Orders from "./pages/Orders";
+import OrderDetail from "./pages/OrderDetail";
+import Admin from "./pages/Admin";
+import AdminMenu from "./pages/AdminMenu";
 
 export default function App() {
   return (
@@ -24,8 +20,11 @@ export default function App() {
         <Route path="/menu" element={<Menu />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/orders" element={<Soon title="My orders" />} />
-        <Route path="/checkout" element={<Soon title="Checkout" />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/orders" element={<Orders />} />
+        <Route path="/orders/:id" element={<OrderDetail />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/admin/menu" element={<AdminMenu />} />
       </Routes>
       <Footer />
     </>
