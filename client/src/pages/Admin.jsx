@@ -18,6 +18,8 @@ const tile = {
   padding: 18,
 };
 
+const big = { fontSize: 30, fontFamily: "'Space Grotesk', sans-serif" };
+
 export default function Admin() {
   const { user } = useAuth();
   const [orders, setOrders] = useState([]);
@@ -106,7 +108,7 @@ export default function Admin() {
 
   return (
     <div className="container" style={{ padding: "48px 24px", minHeight: 500 }}>
-           <div
+      <div
         style={{
           display: "flex",
           justifyContent: "space-between",
@@ -136,33 +138,23 @@ export default function Admin() {
       >
         <div style={tile}>
           <span style={{ fontSize: 13, color: "var(--muted)" }}>New orders</span>
-          <div className="h" style={{ fontSize: 30, fontFamily: "'Space Grotesk', sans-serif" }}>
-            {count("placed")}
-          </div>
+          <div style={big}>{count("placed")}</div>
         </div>
         <div style={tile}>
           <span style={{ fontSize: 13, color: "var(--muted)" }}>In kitchen</span>
-          <div style={{ fontSize: 30, fontFamily: "'Space Grotesk', sans-serif" }}>
-            {count("preparing")}
-          </div>
+          <div style={big}>{count("preparing")}</div>
         </div>
         <div style={tile}>
           <span style={{ fontSize: 13, color: "var(--muted)" }}>Out for delivery</span>
-          <div style={{ fontSize: 30, fontFamily: "'Space Grotesk', sans-serif" }}>
-            {count("on_the_way")}
-          </div>
+          <div style={big}>{count("on_the_way")}</div>
         </div>
         <div style={tile}>
           <span style={{ fontSize: 13, color: "var(--muted)" }}>Delivered</span>
-          <div style={{ fontSize: 30, fontFamily: "'Space Grotesk', sans-serif" }}>
-            {count("delivered")}
-          </div>
+          <div style={big}>{count("delivered")}</div>
         </div>
         <div style={tile}>
           <span style={{ fontSize: 13, color: "var(--muted)" }}>Total revenue</span>
-          <div style={{ fontSize: 30, fontFamily: "'Space Grotesk', sans-serif" }}>
-            ₹ {revenue}
-          </div>
+          <div style={big}>₹ {revenue}</div>
         </div>
       </div>
 
@@ -223,9 +215,7 @@ export default function Admin() {
                     </div>
                   </td>
                   <td>{o.address?.name || o.user?.name}</td>
-                  <td>
-                    {o.items.map((i) => i.quantity + " × " + i.name).join(", ")}
-                  </td>
+                  <td>{o.items.map((i) => i.quantity + " × " + i.name).join(", ")}</td>
                   <td>₹ {o.total}</td>
                   <td>
                     <select

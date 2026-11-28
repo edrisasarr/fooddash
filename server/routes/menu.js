@@ -21,6 +21,17 @@ router.get("/", async (req, res) => {
   }
 });
 
+// Admin only: see every dish, including hidden ones
+router.get("/admin/all", protect, adminOnly, async (req, res) => {
+  try {
+    const items = await MenuItem.find().sort({ category: 1, name: 1 });
+    res.json(items);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
 // Anyone can see one dish
 router.get("/:id", async (req, res) => {
   try {
